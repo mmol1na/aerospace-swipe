@@ -1,16 +1,34 @@
-# aerospace‑swipe advanced config
-aside from the basic config options presented in the readme, aerospace-swipe exposes a number of so-called tuning knobs in order to fine tune the swipe detection to your liking. everyone's hands and fingers are different, so the defaults(as much time as i spent on them) may not work for you. this prescribes the available options and how to use them.
+# aerospace-swipe advanced config
 
-## option reference
-beneath each key you will find its `type` and `default value`. thresholds expressed as percentages are relative to the full width of the track pad.
+aerospace-swipe now supports both preset sensitivity levels and low-level tuning knobs.
+the menu bar controls write to `~/.config/aerospace-swipe/config.json`, and manual edits can be applied with `Reload Saved Settings` from the menu or by restarting the launch agent.
+
+## preset controls
+
+### `sensitivity` · *int* · default **2**
+
+swipe sensitivity preset:
+
+- `1`: low sensitivity, requires a longer swipe
+- `2`: medium sensitivity
+- `3`: high sensitivity, shortest swipe distance
+
+this preset fills in `distance_pct`, `min_travel`, `fast_distance_factor`, and `fast_velocity_threshold`.
+if you also set those low-level keys explicitly, the explicit values win.
+
+### `show_menu_bar` · *bool* · default **true**
+
+shows the menu bar icon and runtime controls.
+
+## core toggles
 
 ### `natural_swipe` · *bool* · default **false**
 
-reverses logical direction so a physical swipe **right** moves **forward** instead of back.
+reverses logical direction so a physical swipe right moves forward instead of back.
 
 ### `wrap_around` · *bool* · default **true**
 
-allows cycling from the last workspace directly to the first (and vice‑versa).
+allows cycling from the last workspace directly to the first and vice versa.
 
 ### `haptic` · *bool* · default **false**
 
@@ -18,40 +36,62 @@ triggers a short haptic pulse after every successful workspace switch.
 
 ### `skip_empty` · *bool* · default **true**
 
-when *true*, empty workspaces are removed from the cycling order (`aerospace_list_workspaces()` is called with `!skip_empty`).
+when true, empty workspaces are removed from the cycling order.
 
 ### `fingers` · *int* · default **3**
 
 exact finger count required for a gesture to register.
 
-### `distance_pct` · *float* · default **0.12**
+## tuning knobs
 
-horizontal travel needed (≥12%) before a **slow** swipe may fire.
+### `swipe_tolerance` · *int* · default **2**
 
-### `velocity_pct` · *float* · default **0.50**
+how many fingers may briefly lag or move the wrong way before the gesture is cancelled.
 
-velocity threshold expressed as fraction of pad-width/sec.
+### `distance_pct` · *float* · default **0.20**
 
-* classifies a swipe as *fast* when `|v| ≥ velocity_pct × FAST_VEL_FACTOR`.
-* fires immediately when `|avg_vel| ≥ velocity_pct`.
-* works with `settle_factor` to decide when a motion has "coasted" to a stop.
+distance required for a standard swipe when `sensitivity = 2`.
 
-### `settle_factor` · *float* · default **0.15**
+### `velocity_pct` · *float* · default **0.10**
 
-fraction of `velocity_pct` under which a swipe is considered settled. lower values end flicks sooner; higher values wait longer.
+arming threshold used to classify a swipe as fast.
 
-### `min_step` · *float* · default **0.005**
+### `settle_factor` · *float* · default **0.25**
 
-minimum per‑frame horizontal movement each finger must keep while a **slow** gesture is tracked. prevents micro‑stutters from invalidating the gesture.
+reserved settling factor for swipe classification.
 
-### `min_travel` · *float* · default **0.015**
+### `min_step` · *float* · default **0.006**
 
-aggregate travel required to transition from *idle* -> *armed* while moving slowly.
+minimum per-frame horizontal movement each finger must keep while a slow gesture is tracked.
+
+### `min_travel` · *float* · default **0.035**
+
+aggregate travel required to transition from idle to armed when `sensitivity = 2`.
 
 ### `min_step_fast` · *float* · default **0.0**
 
-reduced per frame requirement that applies only when the swipe is already classified as *fast*.
+reduced per-frame requirement that applies only when the swipe is already classified as fast.
 
-### `min_travel_fast` · *float* · default **0.006**
+### `min_travel_fast` · *float* · default **0.003**
 
-smaller distance threshold to arm a *fast* swipe.
+smaller distance threshold to arm a fast swipe.
+
+### `fast_distance_factor` · *float* · default **0.60**
+
+fast swipes may trigger after reaching this fraction of `distance_pct`.
+
+### `fast_velocity_threshold` · *float* · default **0.35**
+
+minimum velocity required for fast early triggering when `sensitivity = 2`.
+
+### `palm_disp` · *float* · default **0.025**
+
+reserved palm rejection displacement threshold.
+
+### `palm_age` · *float* · default **0.06**
+
+reserved palm rejection timing threshold.
+
+### `palm_velocity` · *float* · default **0.1**
+
+reserved palm rejection velocity threshold.

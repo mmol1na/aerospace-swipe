@@ -5,6 +5,8 @@ aerospace-swipe detects x-fingered(defaults to 3) swipes on your trackpad and co
 ## features
 - fast swipe detection and forwarding to aerospace (uses aerospace server's socket instead of cli)
 - works with any number of fingers (default is 3, can be changed in config)
+- adjustable sensitivity (Low/Medium/High) with velocity-based early triggering
+- optional menu bar icon with runtime controls for common settings
 - skips empty workspaces (if enabled in config)
 - ignores your palm if it is resting on the trackpad
 - haptics on swipe (this is off by default)
@@ -15,7 +17,8 @@ aerospace-swipe detects x-fingered(defaults to 3) swipes on your trackpad and co
 ## configuration
 config file is optional and only needed if you want to change the default settings(default settings are shown in the example below)
 
-> to restart after changing the config file, run `make restart`(this just unloads and reloads the launch agent)
+> menu bar changes are written to `~/.config/aerospace-swipe/config.json` automatically.
+> if you edit the file by hand, use the menu bar's `Reload Saved Settings` item or run `make restart`.
 
 ```jsonc
 // ~/.config/aerospace-swipe/config.json
@@ -24,7 +27,9 @@ config file is optional and only needed if you want to change the default settin
   "natural_swipe": false,
   "wrap_around": true,
   "skip_empty": true,
-  "fingers": 3
+  "show_menu_bar": true,
+  "fingers": 3,
+  "sensitivity": 2
 }
 ```
 
